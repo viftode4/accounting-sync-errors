@@ -2,6 +2,16 @@
 
 Search [156 troubleshooting guides](https://iftodo.ai/fix) by error message, code or connector. Each entry below points to a first check and the full guide.
 
+## Check a column of errors offline
+
+[Download the worksheet](https://github.com/viftode4/accounting-sync-errors/releases/download/v1.0.0/batch.html) and open the saved HTML file in a browser. Choose QuickBooks, Xero or Webgility and try the example. For your own batch, paste just the error column, one message per line. Leave out personal details and credentials.
+
+Repeated messages share a first check and line numbers. One line can point to several checks. The worksheet uses 61 labels and excerpts from this index. Some need context, including QuickBooks 6000. A match suggests where to investigate. It cannot verify your books or tell you to retry a batch.
+
+The file works offline. Opening a guide visits a fixed IfToDo link without any pasted text. To build the file locally, run `python3 build.py` in this directory.
+
+## Find a guide
+
 If a sales record is missing, duplicated or different in two systems, start with the record in question. If you can’t find a matching guide, [see a sample diagnosis and the €49 review for one sale](https://iftodo.ai/sales-sync-diagnosis). For login and setup errors, use the free guides below.
 
 [Download the guide index as CSV](https://raw.githubusercontent.com/viftode4/accounting-sync-errors/master/guides.csv) or [browse it on GitHub](guides.csv). Filter `one_record_review_eur` for 49 to see the 77 guides offering that review. A blank means the guide has no checkout link for this service. The optional `message_or_excerpt` field includes short labels and partial messages. Check the connector and full error before choosing a guide.
