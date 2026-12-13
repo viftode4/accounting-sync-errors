@@ -1,10 +1,10 @@
 # Accounting sync errors: what each one means and what to check first
 
-Search [150 troubleshooting guides](https://iftodo.ai/fix) by error message, code or connector. Each entry below points to a first check and the full guide.
+Search [156 troubleshooting guides](https://iftodo.ai/fix) by error message, code or connector. Each entry below points to a first check and the full guide.
 
 If a sales record is missing, duplicated or different in two systems, start with the record in question. If you can’t find a matching guide, [see a sample diagnosis and the €49 review for one sale](https://iftodo.ai/sales-sync-diagnosis). For login and setup errors, use the free guides below.
 
-[Download the guide index as CSV](https://raw.githubusercontent.com/viftode4/accounting-sync-errors/master/guides.csv) or [browse it on GitHub](guides.csv). Filter `one_record_review_eur` for 49 to see the 72 guides offering that review. A blank means the guide has no checkout link for this service. The optional `message_or_excerpt` field includes short labels and partial messages. Check the connector and full error before choosing a guide.
+[Download the guide index as CSV](https://raw.githubusercontent.com/viftode4/accounting-sync-errors/master/guides.csv) or [browse it on GitHub](guides.csv). Filter `one_record_review_eur` for 49 to see the 77 guides offering that review. A blank means the guide has no checkout link for this service. The optional `message_or_excerpt` field includes short labels and partial messages. Check the connector and full error before choosing a guide.
 
 Checked against the live pages on 13 December 2026. Made by SLIME.
 
@@ -76,7 +76,13 @@ Checked against the live pages on 13 December 2026. Made by SLIME.
 - **[Webgility “Date or amount does not match with the payment transaction attached with Invoice but the GUID matched”](https://iftodo.ai/fix/webgility-amazon-payment-date-amount-guid-matched)**: Compare the Amazon settlement line with the order and the attached payment in QuickBooks Desktop.
 - **[Webgility “The debit and credit are not balanced”](https://iftodo.ai/fix/webgility-quickbooks-debit-credit-not-balanced)**: Find the uncategorized settlement line before posting a QuickBooks Online journal entry.
 
-## Xero (23)
+## Xero (28)
+
+- **[Xero invoice error “The line total … does not match the expected line total …”](https://iftodo.ai/fix/xero-invoice-line-total-mismatch)**. Xero calculated a different amount for one invoice line. Compare the quantity, unit price, discount and rounding before changing the total.
+- **[Xero "Due Date cannot be empty"](https://iftodo.ai/fix/xero-invoice-missing-due-date)**. Find where the payment terms for a rejected Xero invoice stopped turning into a due date.
+- **[Xero "Invoice not of valid type for creation"](https://iftodo.ai/fix/xero-invoice-type-for-creation)**. Check whether the connector sent a customer credit through the Xero invoice operation.
+- **[Xero "Invoice Type must be specified"](https://iftodo.ai/fix/xero-invoice-type-required)**. A sale can have a type in the connector preview and still reach Xero without an invoice type. Check the actual invoice sent.
+- **[Xero payment error when the account code or Account ID is missing](https://iftodo.ai/fix/xero-payment-account-required)**. Xero cannot identify the account on a payment. Check where the connector placed the account reference before posting another payment.
 
 - **[Xero "Cannot create Xero payment: invalid invoice status (VOIDED)"](https://iftodo.ai/fix/xero-ignition-invalid-invoice-status-voided)**. Trace the invoice linked to an Ignition payment before recreating a voided Xero invoice or retrying reconciliation.
 - **[Xero "Invoice # must be unique."](https://iftodo.ai/fix/xero-invoice-number-must-be-unique)**. Xero rejected a duplicate invoice number. Compare the source sale and Xero invoice before changing the number or sending it again.
@@ -127,7 +133,9 @@ Checked against the live pages on 13 December 2026. Made by SLIME.
 - **[QuickBooks Web Connector QBWC1053 "A modal dialog box is showing in the QuickBooks user interface"](https://iftodo.ai/fix/quickbooks-web-connector-qbwc1053-modal-dialog-box)**: Open the company file and close any QuickBooks dialog that blocks the Web Connector update.
 - **[QuickBooks Web Connector QBWC1085 "QuickBooks was unable to write to the log file"](https://iftodo.ai/fix/quickbooks-web-connector-qbwc1085-unable-to-write-log-file)**: Keep Web Connector working by renaming QWCLOG.TXT. For a company with no connected app, remove the Windows startup shortcut.
 
-## Shopify to QuickBooks (7)
+## Shopify to QuickBooks (8)
+
+- **[Why are Shopify net sales different from the net payout?](https://iftodo.ai/fix/shopify-net-sales-vs-net-payout)**. A store can show $850 in net sales and receive $920 in the bank. Follow gross sales, discounts, reversals, tax, shipping and processing fees through one Shopify payout.
 
 - **[Shopify not syncing with QuickBooks Online (cause check)](https://iftodo.ai/fix/shopify-not-syncing-with-quickbooks)**: "Not syncing" means something different for each Shopify–QuickBooks connector. Find yours, then check the four places orders get stuck: review queues, payment status, rejected records and design choices.
 - **[Shopify order missing from the payout report at month-end close? Check the gateway first](https://iftodo.ai/fix/shopify-order-missing-from-payout-other-gateway)**: A paid Shopify order that appears in no Shopify Payments payout may have been settled by another gateway, or may have no order record at all. Trace it before you close the month.
