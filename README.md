@@ -1,8 +1,8 @@
 # Accounting sync errors: what each one means and what to check first
 
-An index of 124 error messages from QuickBooks Online, QuickBooks Desktop, Xero and the connectors around them (Shopify, Stripe, Square, PayPal, Webgility, Synder, Dext, AutoEntry, Link My Books). Each line gives the exact error text, the first thing to check, and a link to the full write-up.
+Search [136 troubleshooting guides](https://iftodo.ai/fix) by error message, code or connector. Each entry below points to a first check and the full guide.
 
-Each write-up starts from evidence you can see in your own accounts: the record the connector rejected, the date, the amount, the document number.
+If a sales record is missing, duplicated or different in two systems, start with the record in question. Some guides offer a €49 written diagnosis for one record. Other guides cover setup issues you can check yourself.
 
 Maintained by SLIME. Source pages: https://iftodo.ai/fix
 
@@ -32,8 +32,15 @@ Maintained by SLIME. Source pages: https://iftodo.ai/fix
 - **[QuickBooks Square deposits not matching (cause check)](https://iftodo.ai/fix/quickbooks-square-deposits-not-matching)**: A Square deposit is a net payout, not a day's sales. Check fees, refunds and adjustments, the transfer cutoff, instant transfers, a deposit added twice, and a payout still waiting in the Square app.
 - **[QuickBooks connection keeps dropping: "invalid_grant" / refresh token failed](https://iftodo.ai/fix/quickbooks-invalid-grant-connection-keeps-disconnecting)**: Your app or automation suddenly stops posting to QuickBooks Online, with {"error":"invalid_grant"}, "Refresh OAuth 2 Access token with Refresh Token.
 
-## Webgility (19)
+## Webgility (26)
 
+- **[Webgility Shopify “Please verify that the transaction is already existing in QuickBooks or not”](https://iftodo.ai/fix/shopify-webgility-payout-transaction-already-existing)**. QuickBooks shows the order but Webgility cannot post the payout. Check the order link and existing payments before retrying.
+- **[Webgility Shopify payout “Re-download the orders”](https://iftodo.ai/fix/shopify-webgility-redownload-orders)**. Find the incompletely downloaded Shopify order or unmapped item blocking a Webgility Desktop payout, and verify any existing QuickBooks posting before retrying.
+- **[Webgility Shopify “Invalid reference to the payment method ‘unknown’”](https://iftodo.ai/fix/shopify-webgility-unknown-payment-method)**. Find the method Shopify recorded, check how Webgility sends it, and verify its QuickBooks Desktop mapping before retrying the payout.
+- **[Webgility Shopify payout “Please verify data and settings”](https://iftodo.ai/fix/shopify-webgility-verify-data-and-settings)**. For this Webgility Desktop payout error, check the Overpayment Item in the connected QuickBooks file before trying the payout again.
+- **[Webgility Amazon settlement “QBTxnID Not Found in QuickBooks”](https://iftodo.ai/fix/webgility-amazon-qbtxnid-not-found)**. Trace the Amazon order called out at Post Payments to its original QuickBooks Desktop record and see which settlement steps already posted.
+- **[Webgility QuickBooks “You cannot set the quantity for items of this type”](https://iftodo.ai/fix/webgility-marketplace-tax-quantity)**. Check the QuickBooks item type mapped to marketplace tax when Webgility Desktop rejects an order with an item quantity error.
+- **[Webgility payout item “not found in quickbook”](https://iftodo.ai/fix/webgility-payout-item-not-found-in-quickbook)**. Use the SKU and order on Webgility Desktop’s stopped payout to map the intended QuickBooks item and continue posting.
 - **[QuickBooks Desktop “You cannot use the same tax item in both the line items and the transaction tax”](https://iftodo.ai/fix/quickbooks-webgility-same-tax-item-line-and-transaction)**: Check the product mapping and non-taxable sales tax item for a Webgility Desktop order rejected by QuickBooks.
 - **[QuickBooks Online “The Discount Amount Can't be Greater than the Subtotal”](https://iftodo.ai/fix/quickbooks-webgility-discount-greater-than-subtotal)**: Compare the order subtotal and discount in Webgility Online and the sales channel before attempting another QuickBooks post.
 - **[QuickBooks Online “You can only use one foreign currency per transaction”](https://iftodo.ai/fix/quickbooks-webgility-one-foreign-currency-per-transaction)**: Trace the currency of an Amazon order through Webgility Online and the QuickBooks Online records assigned to it.
@@ -54,8 +61,12 @@ Maintained by SLIME. Source pages: https://iftodo.ai/fix
 - **[Webgility “Date or amount does not match with the payment transaction attached with Invoice but the GUID matched”](https://iftodo.ai/fix/webgility-amazon-payment-date-amount-guid-matched)**: Compare the Amazon settlement line with the order and the attached payment in QuickBooks Desktop.
 - **[Webgility “The debit and credit are not balanced”](https://iftodo.ai/fix/webgility-quickbooks-debit-credit-not-balanced)**: Find the uncategorized settlement line before posting a QuickBooks Online journal entry.
 
-## Xero (19)
+## Xero (23)
 
+- **[Xero "Cannot create Xero payment: invalid invoice status (VOIDED)"](https://iftodo.ai/fix/xero-ignition-invalid-invoice-status-voided)**. Trace the invoice linked to an Ignition payment before recreating a voided Xero invoice or retrying reconciliation.
+- **[Xero "Invoice # must be unique."](https://iftodo.ai/fix/xero-invoice-number-must-be-unique)**. Xero rejected a duplicate invoice number. Compare the source sale and Xero invoice before changing the number or sending it again.
+- **[Xero "The Total for this document must be greater than or equal to zero"](https://iftodo.ai/fix/xero-invoice-total-below-zero)**. Find the line that makes a Xero sales invoice negative. Separate a duplicated discount from a credit owed to the customer.
+- **[Xero "Payment amount exceeds the amount outstanding on this document"](https://iftodo.ai/fix/xero-payment-exceeds-amount-outstanding)**. Compare a rejected Xero payment with the open sales invoice balance and identify a previous payment, credit or incorrect invoice link.
 - **[Xero "Invoice not of valid status for modification"](https://iftodo.ai/fix/xero-invoice-not-of-valid-status-for-modification)**: Xero rejects an invoice update with Invoice not of valid status for modification. Check the status in Xero and the fields in the update.
 - **[Xero "No property or field 'ACCPAY' exists in type 'Invoice'"](https://iftodo.ai/fix/xero-queryparseexception-no-property-or-field-accpay)**: Xero returns QueryParseException with No property or field 'ACCPAY' exists in type 'Invoice' when a bills query leaves the type value unquoted.
 - **[Xero 401 "Unauthorized" after the access token expires](https://iftodo.ai/fix/xero-401-unauthorized-expired-access-token)**: A Xero request returns HTTP 401 Unauthorized after the access token’s expiry. Check which token the app puts in the request.
@@ -172,6 +183,7 @@ Maintained by SLIME. Source pages: https://iftodo.ai/fix
 - **[PayPal Connector and legacy bank feed duplicates in QuickBooks](https://iftodo.ai/fix/paypal-connector-and-legacy-bank-feed-duplicates-quickbooks)**: QuickBooks added the PayPal Connector while an old PayPal bank feed was still connected, and the same sales show twice. Check the sync date, which account is receiving data, and what to exclude before reconciling.
 - **[PayPal transfer doesn't match the QuickBooks bank deposit (trace one transfer)](https://iftodo.ai/fix/paypal-payout-not-matching-quickbooks-deposit)**: A PayPal transfer to the bank is net of fees, while QuickBooks sales receipts are gross. Trace one transfer from the bank line back to the PayPal activity that made it, and see where the difference sits.
 
-## Synder (1)
+## Synder (2)
 
+- **[Synder “Account Was Not Found in Your Company”](https://iftodo.ai/fix/synder-account-not-found-in-your-company)**. Check the mapped sales, fees or payout account in the connected QuickBooks or Xero company before retrying one failed Synder transaction.
 - **[Synder “Payout synchronization is disabled”](https://iftodo.ai/fix/synder-payout-synchronization-is-disabled)**: Check which app should post Stripe or Square payout transfers before enabling payout sync to QuickBooks or Xero.
