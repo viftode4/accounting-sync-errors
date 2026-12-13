@@ -1,6 +1,6 @@
 # Accounting sync errors: what each one means and what to check first
 
-Search [139 troubleshooting guides](https://iftodo.ai/fix) by error message, code or connector. Each entry below points to a first check and the full guide.
+Search [142 troubleshooting guides](https://iftodo.ai/fix) by error message, code or connector. Each entry below points to a first check and the full guide.
 
 If a sales record is missing, duplicated or different in two systems, start with the record in question. Some guides offer a €49 written diagnosis for one record. Other guides cover setup issues you can check yourself.
 
@@ -26,6 +26,9 @@ Maintained by SLIME. Source pages: https://iftodo.ai/fix
 - **[QuickBooks Online error 4001 "QueryValidationError" on a Purchase EntityRef filter](https://iftodo.ai/fix/quickbooks-4001-invalid-query-entityref-not-queryable)**: QuickBooks Online rejects a Purchase query with QueryValidationError when the WHERE clause filters on EntityRef.
 - **[QuickBooks Online error 5010 "Stale Object Error" when an app updates an invoice](https://iftodo.ai/fix/quickbooks-5010-stale-object-error)**: An update to an invoice, payment or customer fails with Stale Object Error (code 5010). It's often intermittent, and the record in QuickBooks looks fine.
 - **[QuickBooks Online error 5020 "Permission Denied Error" on Account read](https://iftodo.ai/fix/quickbooks-5020-permission-denied)**: Check the QuickBooks company plan and user access when the 5020 fault says Missing permission on Account to Read.
+- **[QuickBooks Online error 6000 on Amount Received and selected charges](https://iftodo.ai/fix/quickbooks-6000-amount-received)**: Check how much of each invoice the connector selected for this payment and which credits it used.
+- **[QuickBooks Online error 6000 “Amount must be zero for bundle line items”](https://iftodo.ai/fix/quickbooks-6000-bundle-line)**: Compare the bundle header with the individual items on one rejected invoice before changing the sale total.
+- **[QuickBooks Online error 6000 when a Debtors line needs a customer](https://iftodo.ai/fix/quickbooks-6000-debtors-customer)**: Check the customer assigned to the Debtors line of a rejected QuickBooks journal entry.
 - **[QuickBooks Online error 6000 "A business validation error has occurred" on taxes](https://iftodo.ai/fix/quickbooks-6000-business-validation-error-tax)**: Your connector fails with code 6000 "A business validation error has occurred while processing your request", and the detail mentions tax, a tax rate.
 - **[QuickBooks Online error 610 "Object Not Found"](https://iftodo.ai/fix/quickbooks-610-object-not-found)**: Trace a QuickBooks Online error 610 to the record ID requested or to an inactive reference on the transaction.
 - **[QuickBooks Online error 6100 "Invalid Line TaxCode in the request"](https://iftodo.ai/fix/quickbooks-6100-invalid-line-taxcode)**: Check the sales item line tax mapping when a US QuickBooks Online invoice fails with code 6100.
