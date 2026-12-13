@@ -1,13 +1,15 @@
 # Accounting sync errors: what each one means and what to check first
 
-Search [149 troubleshooting guides](https://iftodo.ai/fix) by error message, code or connector. Each entry below points to a first check and the full guide.
+Search [150 troubleshooting guides](https://iftodo.ai/fix) by error message, code or connector. Each entry below points to a first check and the full guide.
 
 If a sales record is missing, duplicated or different in two systems, start with the record in question. Some guides offer a €49 written diagnosis for one record. Other guides cover setup issues you can check yourself.
 
-Maintained by SLIME. Source pages: https://iftodo.ai/fix
+[Download the guide index as CSV](https://raw.githubusercontent.com/viftode4/accounting-sync-errors/master/guides.csv) or [browse it on GitHub](guides.csv). Filter `one_record_review_eur` for 49 to see the 72 guides offering that review. A blank means the guide has no checkout link for this service. The optional `message_or_excerpt` field includes short labels and partial messages. Check the connector and full error before choosing a guide.
+
+Checked against the live pages on 13 December 2026. Made by SLIME.
 
 
-## QuickBooks Online (API and connection errors) (25)
+## QuickBooks Online (API and connection errors) (35)
 
 - **[QuickBooks Online error 2030 "Invalid ID"](https://iftodo.ai/fix/quickbooks-2030-invalid-id)**. Check the numeric ID sent on a rejected QuickBooks payment before changing its invoice or customer link.
 - **[QuickBooks Online error 6270 "Transaction date is prior to start date for inventory item"](https://iftodo.ai/fix/quickbooks-6270-inventory-start-date)**. Find which inventory item starts after the invoice date when QuickBooks rejects an older sale during a backfill.
@@ -171,7 +173,9 @@ Maintained by SLIME. Source pages: https://iftodo.ai/fix
 - **[QuickBooks Desktop 3120 "Object specified in the request cannot be found"](https://iftodo.ai/fix/quickbooks-desktop-3120-object-not-found)**: Find the object ID in the Desktop SDK 3120 response and check whether it still exists in the company file.
 - **[QuickBooks Desktop error 3140: "There is an invalid reference to QuickBooks Item Sales Tax"](https://iftodo.ai/fix/quickbooks-desktop-3140-invalid-reference-sales-tax)**: Web Connector or your integration fails with Code - 3140, Message - There is an invalid reference to QuickBooks Item Sales Tax "GST" in the Invoice (or.
 
-## Other connectors and syncs (4)
+## Other connectors and syncs (5)
+
+- **[Odoo 19 invoice partially paid after Stripe reconciliation](https://iftodo.ai/fix/odoo-stripe-invoice-partially-paid)**. If the customer portal shows an unpaid amount equal to the Stripe fee, compare the gross charge with the invoice before asking the customer to pay again.
 
 - **[A2X Shopify Reconciliation Report "Order Not Found"](https://iftodo.ai/fix/a2x-shopify-order-not-found)**: Find a Shopify order in A2X by its numeric order number or long order ID, then check the store connection and order date.
 - **[Shopify orders not showing as deals in HubSpot (cause check)](https://iftodo.ai/fix/hubspot-shopify-orders-not-showing-as-deals)**: HubSpot’s Shopify Data Sync records orders in CRM Orders. Check that first, then look at filters, contact associations, duplicates, updates, and sync activity.
