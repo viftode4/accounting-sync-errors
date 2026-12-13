@@ -1,14 +1,17 @@
 # Accounting sync errors: what each one means and what to check first
 
-Search [136 troubleshooting guides](https://iftodo.ai/fix) by error message, code or connector. Each entry below points to a first check and the full guide.
+Search [139 troubleshooting guides](https://iftodo.ai/fix) by error message, code or connector. Each entry below points to a first check and the full guide.
 
 If a sales record is missing, duplicated or different in two systems, start with the record in question. Some guides offer a €49 written diagnosis for one record. Other guides cover setup issues you can check yourself.
 
 Maintained by SLIME. Source pages: https://iftodo.ai/fix
 
 
-## QuickBooks Online (API and connection errors) (22)
+## QuickBooks Online (API and connection errors) (25)
 
+- **[QuickBooks Online error 2030 "Invalid ID"](https://iftodo.ai/fix/quickbooks-2030-invalid-id)**. Check the numeric ID sent on a rejected QuickBooks payment before changing its invoice or customer link.
+- **[QuickBooks Online error 6270 "Transaction date is prior to start date for inventory item"](https://iftodo.ai/fix/quickbooks-6270-inventory-start-date)**. Find which inventory item starts after the invoice date when QuickBooks rejects an older sale during a backfill.
+- **[QuickBooks Online error 6440 "Transaction Detail Information Required"](https://iftodo.ai/fix/quickbooks-6440-transaction-detail-required)**. Trace the sales line missing a product or service when QuickBooks rejects a connector invoice with code 6440.
 - **[QuickBooks Bill Payment import “TxnID Cannot Be Linked”](https://iftodo.ai/fix/quickbooks-business-importer-txnid-cannot-be-linked)**: Check the bill reference and vendor on one rejected Business Importer Bill Payment before uploading it again.
 - **[QuickBooks Business Importer “Cannot construct instance of BillableSt”](https://iftodo.ai/fix/quickbooks-business-importer-invalid-billable-status)**: Check the exact Billable status value mapped from a rejected bill or purchase row in Business Importer.
 - **[QuickBooks OAuth “The redirect_uri query parameter value is invalid”](https://iftodo.ai/fix/quickbooks-oauth-redirect-uri-query-parameter-invalid)**: The Intuit consent screen rejects the callback URL. Compare the redirect_uri the browser sends with the URI saved for that app.
