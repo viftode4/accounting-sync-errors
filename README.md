@@ -1,6 +1,6 @@
 # Accounting sync errors: what each one means and what to check first
 
-Search [142 troubleshooting guides](https://iftodo.ai/fix) by error message, code or connector. Each entry below points to a first check and the full guide.
+Search [149 troubleshooting guides](https://iftodo.ai/fix) by error message, code or connector. Each entry below points to a first check and the full guide.
 
 If a sales record is missing, duplicated or different in two systems, start with the record in question. Some guides offer a €49 written diagnosis for one record. Other guides cover setup issues you can check yourself.
 
@@ -19,6 +19,13 @@ Maintained by SLIME. Source pages: https://iftodo.ai/fix
 - **[QuickBooks Online error 10000 "An application error has occurred while processing your request"](https://iftodo.ai/fix/quickbooks-10000-system-failure-error)**: Use the SystemFailureError detail and intuit_tid response header to trace a QuickBooks Online error 10000.
 - **[QuickBooks Online error 2010 "Request has invalid or unsupported property"](https://iftodo.ai/fix/quickbooks-2010-invalid-or-unsupported-property)**: Check the property named in the 2010 fault and inspect the JSON actually sent by the connector.
 - **[QuickBooks Online error 2020 "Required param missing"](https://iftodo.ai/fix/quickbooks-2020-required-param-missing)**: Find the required field QuickBooks Online names in a 2020 fault, such as Line.DetailType on an estimate.
+- **[QuickBooks Online error 2060 "Invalid Date Format"](https://iftodo.ai/fix/quickbooks-2060-invalid-date-format)**: Check how the connector wrote the date of one rejected sale, especially if it came from a spreadsheet.
+- **[QuickBooks Online error 2070 "Invalid Date"](https://iftodo.ai/fix/quickbooks-2070-invalid-date)**: Check the calendar day on the rejected invoice and how the connector calculated it.
+- **[QuickBooks Online error 2080 "Invalid Number Format"](https://iftodo.ai/fix/quickbooks-2080-invalid-number-format)**: Trace how an invoice quantity or other numeric field moved from the export into the request.
+- **[QuickBooks Online error 2090 "Invalid Number"](https://iftodo.ai/fix/quickbooks-2090-invalid-number)**: Check whether the number sent for a sale is allowed in the destination field.
+- **[QuickBooks Online error 2100 "Invalid Decimal Format"](https://iftodo.ai/fix/quickbooks-2100-invalid-decimal-format)**: Check the decimal separator and grouping characters in the value sent for a rejected invoice line.
+- **[QuickBooks Online error 2110 "Invalid Decimal"](https://iftodo.ai/fix/quickbooks-2110-invalid-decimal)**: Compare the original unit rate, calculated line total and value the connector sent to QuickBooks.
+- **[QuickBooks Online error 2290 "NegativeAmount"](https://iftodo.ai/fix/quickbooks-2290-negative-amount)**: Check the sign on a rejected journal line and the posting direction sent with it.
 - **[QuickBooks Online error 2500 "Invalid Reference Id" when syncing sales](https://iftodo.ai/fix/quickbooks-2500-invalid-reference-id)**: Your sync fails with Invalid Reference Id : Line.SalesItemLineDetail.ItemRef (code 2500), or the same message for CustomerRef, AccountRef or TaxCodeRef.
 - **[QuickBooks Online error 3100 "AuthorizationFailed" (003100, HTTP 403)](https://iftodo.ai/fix/quickbooks-3100-authorization-failed)**: Check the Accounting OAuth scope and the API host when QuickBooks Online returns AuthorizationFailed with code 003100.
 - **[QuickBooks Online error 3200 "ApplicationAuthenticationFailed"](https://iftodo.ai/fix/quickbooks-3200-application-authentication-failed)**: Check the access token on a QuickBooks Online Accounting API request that returns ApplicationAuthenticationFailed and HTTP 401.
