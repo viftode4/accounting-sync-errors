@@ -14,9 +14,83 @@ button:first-child{background:#005e50;color:white}article{margin:12px 0}article 
 <header>IFTODO &nbsp; / &nbsp; OFFLINE WORKSHEET</header>
 <h1>Did the right invoice get paid?</h1>
 <p>Two invoices each show 90 paid and zero due. The bank shows 180. Swap the payment references and every total still agrees.</p>
-<p id="online" hidden><a href="https://github.com/viftode4/accounting-sync-errors/releases/download/v1.1.1/xero-links.html">Download for offline use</a> · <a href="error-search.html">Search all guides</a></p>
+<p id="online" hidden><a href="https://github.com/viftode4/accounting-sync-errors/releases/download/v1.2.0/xero-links.html">Download for offline use</a> · <a href="error-search.html">Search all guides</a></p>
 <small>Use aliases only. Everything you paste stays in this tab. Guide links open online.</small>
-<article>
+<nav><button id="known" aria-pressed="true">Known links</button><button id="unsure" aria-pressed="false">Several possible invoices</button></nav>
+<style>#known[aria-pressed=false]{background:white;color:#173c36}#unsure[aria-pressed=true]{background:#005e50;color:white}#finding{white-space:pre-line;overflow-wrap:anywhere}</style>
+<article id="options" hidden>
+<h2>Which payment could be unmatched?</h2>
+<p>Use this when each payment can cover one whole invoice and each invoice can take one payment. Exclude splits, credits and partial payments.</p>
+<label for="pairs">Payment and possible invoice, one pair per row</label>
+<small>Paste two spreadsheet columns without headers. Repeat a payment for each possible invoice. Put a dash in the second column if none fits. Use the same currency, organisation and cutoff.</small>
+<textarea rows="5" id="pairs" spellcheck="false" autocomplete="off"></textarea>
+<nav><button id="checkPairs">Check possibilities</button><button id="tryPairs">Try three payments</button><button id="clearPairs">Clear</button></nav>
+<p id="finding" role="status"></p>
+<small>Check export coverage, references and dates before asking anyone for a document. A payment with no candidate could have an invoice outside your list.</small>
+</article>
+<script>
+function alternatives(edges){
+ const owner=new Map()
+ function place(p,seen){
+  for(const i of edges.get(p)){
+   if(seen.has(i))continue
+   seen.add(i)
+   if(!owner.has(i)||place(owner.get(i),seen)){owner.set(i,p);return true}
+  }
+  return false
+ }
+ for(const p of edges.keys())place(p,new Set())
+ const matched=new Set(owner.values()),pending=[...edges.keys()].filter(p=>!matched.has(p))
+ const count=pending.length,possible=new Set(pending)
+ // Flipping an alternating path can leave its last payment unmatched.
+ while(pending.length){
+  for(const i of edges.get(pending.pop())){
+   const other=owner.get(i)
+   if(!possible.has(other)){possible.add(other);pending.push(other)}
+  }
+ }
+ const ids=[...edges.keys()]
+ return {count,none:ids.filter(p=>!edges.get(p).size),uncertain:ids.filter(p=>possible.has(p)&&edges.get(p).size)}
+}
+{
+ const el=id=>document.getElementById(id),pairs=el('pairs'),finding=el('finding')
+ function show(unknown){
+  el('options').hidden=!unknown
+  el('direct').hidden=unknown
+  el('known').setAttribute('aria-pressed',String(!unknown))
+  el('unsure').setAttribute('aria-pressed',String(unknown))
+  resetLinks()
+ }
+ el('known').onclick=()=>show(false)
+ el('unsure').onclick=()=>show(true)
+ function run(){
+  const edges=new Map(),lines=pairs.value.split(/\r?\n/).filter(s=>s.trim())
+  if(!lines.length||lines.length>1000){finding.textContent='Enter 1 to 1,000 pairs.';return}
+  for(const line of lines){
+   const parts=line.split('\t').map(s=>s.trim()),[p,i]=parts
+   if(parts.length!==2||!p||!i||p==='-'){finding.textContent='Use two tab-separated columns. Put a dash only in the invoice column for a payment with no candidates.';return}
+   if(edges.has(p)&&(!edges.get(p).size||i==='-'||edges.get(p).has(i))){finding.textContent='Remove repeated pairs and use a dash only when no invoice fits.';return}
+   if(!edges.has(p))edges.set(p,new Set())
+   if(i!=='-')edges.get(p).add(i)
+  }
+  const {count,none,uncertain}=alternatives(edges)
+  const report=['Payments left unmatched when as many as possible are paired with invoices — '+count+' of '+edges.size+'.']
+  if(none.length)report.push('No candidate in this list — '+none.join(', ')+'.')
+  if(uncertain.length)report.push('The unmatched payment can vary. Any of these could be left out — '+uncertain.join(', ')+'. Check the group together.')
+  if(!count)report.push('Every payment can fit. This does not verify which invoice each payment covered.')
+  finding.textContent=report.join('\n')
+ }
+ pairs.oninput=()=>finding.textContent=''
+ el('checkPairs').onclick=run
+ el('clearPairs').onclick=()=>{pairs.value='';pairs.oninput();pairs.focus()}
+ el('tryPairs').onclick=()=>{
+  if(pairs.value&&!confirm('Replace this list with the example?'))return
+  pairs.value='P1\tA\nP2\tA\nP2\tB\nP3\tB'
+  run()
+ }
+}
+</script>
+<article id="direct">
 <h2>Compare payment links</h2>
 <p>Use two lists for the same organisation, currency and cutoff. Paste two columns from a spreadsheet, payment reference first and invoice reference second. Use the same aliases on both sides. One invoice per payment only.</p>
 <label for="left">Expected links</label><textarea rows="2" id="left" spellcheck="false" autocomplete="off"></textarea>

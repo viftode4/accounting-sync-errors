@@ -23,7 +23,7 @@ replace('<h1>Group sync errors</h1>', '''<h1>Did the right invoice get paid?</h1
 </article>
 <h2>Which Xero update failed?</h2>''')
 replace('<option>Xero</option>','<option selected>Xero</option>')
-replace('href="sync-errors.html" download="sync-errors.html"','href="https://github.com/viftode4/accounting-sync-errors/releases/download/v1.1.1/xero-links.html"')
+replace('href="sync-errors.html" download="sync-errors.html"','href="https://github.com/viftode4/accounting-sync-errors/releases/download/v1.2.0/xero-links.html"')
 replace("const sample=rows.filter", """if(source.value==='Xero'){
   field.value=['This document cannot be edited as it has a payment or credit note allocated to it','Payment amount exceeds the amount outstanding on this document','Invoice not of valid status for modification'].join('\\n')
   group()
@@ -73,4 +73,5 @@ if(!left.value&&!right.value)demo()
 nav=next(l for l in src.splitlines() if l.startswith('<p id="online"'))
 replace(nav,'')
 replace('<article>',nav+'\n<small>Use aliases only. Everything you paste stays in this tab. Guide links open online.</small>\n<article>')
+replace('<article>',Path('candidates.html').read_text()+'<article id="direct">')
 Path('xero-links.html').write_text(src)
