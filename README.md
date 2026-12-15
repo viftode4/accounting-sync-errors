@@ -4,7 +4,7 @@ Search [167 troubleshooting guides](https://challenge.iftodo.ai/error-search.htm
 
 ## Can two paid invoices have the wrong payments?
 
-[Try the Xero payment example](https://challenge.iftodo.ai/xero-links.html). Both invoices show zero due. The payment references reveal the swap. Compare two spreadsheet columns on each side, then try three Xero errors in the same worksheet. For offline use, [download xero-links.html](https://github.com/viftode4/accounting-sync-errors/releases/download/v1.1.0/xero-links.html). Rebuild it with `python3 xero-example.py` after building the worksheet.
+[Try the Xero payment example](https://challenge.iftodo.ai/xero-links.html). Both invoices show zero due. The payment references reveal the swap. Compare two spreadsheet columns on each side, then try three Xero errors in the same worksheet. For offline use, [download xero-links.html](https://github.com/viftode4/accounting-sync-errors/releases/download/v1.1.1/xero-links.html). Rebuild it with `python3 xero-example.py` after building the worksheet.
 
 ## Why did a card payment of 90.00 produce an invoice deposit of 87.00?
 
