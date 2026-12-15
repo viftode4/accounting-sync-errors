@@ -72,3 +72,13 @@ function alternatives(edges){
  }
 }
 </script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ function openMode(){
+  if(location.hash==='#unsure')document.getElementById('unsure').click()
+  if(location.hash==='#known')document.getElementById('known').click()
+ }
+ window.addEventListener('hashchange',openMode)
+ openMode()
+})
+</script>

@@ -90,6 +90,16 @@ function alternatives(edges){
  }
 }
 </script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ function openMode(){
+  if(location.hash==='#unsure')document.getElementById('unsure').click()
+  if(location.hash==='#known')document.getElementById('known').click()
+ }
+ window.addEventListener('hashchange',openMode)
+ openMode()
+})
+</script>
 <article id="direct">
 <h2>Compare payment links</h2>
 <p>Use two lists for the same organisation, currency and cutoff. Paste two columns from a spreadsheet, payment reference first and invoice reference second. Use the same aliases on both sides. One invoice per payment only.</p>
