@@ -1,0 +1,2 @@
+Name,Id,Financial Status,Fulfillment Status,Currency,Subtotal,Shipping,Taxes,Total,Refunded Amount,Cancelled at,Created at,Refunded at,Lineitem name,Lineitem quantity,Notes,Return Status
+#8101,80801,refunded,fulfilled,USD,30,0,0,30,30,,2026-10-10,2026-10-13,Tee,1,,Returned

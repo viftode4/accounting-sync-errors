@@ -24,6 +24,10 @@ Use the [Shopify payout comparison](https://challenge.iftodo.ai/shopify-payout.h
 
 Use these links for the comparison. In our tests, older tools linked inside some guides reported matches when the currency labels disagreed. Even when totals agree, check which accounts received the entries.
 
+## Which supplier order got the credit?
+
+[Compare four Shopify and Printify examples](examples/split-credits/). The wallet closes at $24 every time. Two examples even have identical totals per supplier order, yet different credits went to each.
+
 ## Find a guide
 
 If a sales record is missing, duplicated or different in two systems, start with the record in question. If you can’t find a matching guide, [see a sample diagnosis and the €49 review for one sale](https://iftodo.ai/sales-sync-diagnosis?utm_source=github&utm_medium=directory&utm_campaign=one_sale). For login and setup errors, use the free guides below.

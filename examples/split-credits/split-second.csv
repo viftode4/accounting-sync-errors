@@ -1,0 +1,7 @@
+Type,Amount,Currency,Printify Order ID,Sales channel order ID
+Opening Balance,0,USD,,
+Credit,3,USD,PF-902,8101
+Credit,9,USD,PF-902,8101
+Credit,5,USD,PF-901,8101
+Credit,7,USD,PF-901,8101
+Reported Closing Balance,24.00,USD,,
