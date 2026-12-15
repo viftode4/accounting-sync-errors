@@ -17,16 +17,23 @@ button:first-child{background:#005e50;color:white}article{margin:12px 0}article 
 <label>Source <select id="source"><option>QuickBooks</option><option>Xero</option><option>Webgility</option></select></label>
 <textarea rows="6" id="input" aria-label="Error messages" spellcheck="false" autocomplete="off" placeholder="Paste up to 5,000 lines here"></textarea>
 <nav><button id="run">Group lines</button><button id="sample">Try example</button><button id="clear">Clear</button></nav>
+<p id="online" hidden><a href="sync-errors.html" download="sync-errors.html">Download for offline use</a> · <a href="error-search.html">Search all guides</a></p>
 <small>This file processes text locally. Opening a guide goes online with a fixed link. No pasted text is included.</small>
 <section id="results" aria-live="polite"></section>
 <footer><small id="scope"></small> <small>Check each suggestion against the original record before retrying. Made by SLIME.</small></footer>
 <script>
 'use strict'
 const rows=/*DATA*/
+if(location.protocol==="https:")document.getElementById("online").hidden=false
 const get=id=>document.getElementById(id), output=get('results'), field=get('input'), source=get('source')
-const norm=s=>' '+s.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim()+' '
+const norm=s=>' '+s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\btranasction\b/g,'transaction').replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim()+' '
 for(const r of rows){
  r.key=norm(r.message_or_excerpt)
+ r.keys=[r.key]
+ if(['6070','6520','10100'].includes(r.guide.split('-')[1])){
+  const label=r.title.match(/"([^"]+)"/)?.[1]
+  if(label)r.keys.push(norm(label))
+ }
  r.src=r.guide.includes('webgility')?'Webgility':r.guide.startsWith('xero-')?'Xero':'QuickBooks'
  r.code=r.guide.match(/^quickbooks-(\d+)-/)?.[1]
 }
@@ -38,9 +45,10 @@ function match(line,src){
   if(codes.length>1)return []
   if(codes.length)pool=pool.filter(r=>r.code===codes[0])
   const messages=Array.from(line.matchAll(/(?:"Message"\s*:\s*"|<Message>)([^"<]+)/gi),m=>norm(m[1]))
+  if(codes[0]==="6000"&&messages.length&&!messages[0].includes(" business validation error "))return []
   if(new Set(messages).size>1)return []
   if(messages.length&&codes.length&&codes[0]!=='6000'&&codes[0]!=='4001'){
-   pool=pool.filter(r=>messages[0].includes(r.key)||(r.code==='4000'&&messages[0].includes(' error parsing query ')))
+   pool=pool.filter(r=>r.keys.some(k=>messages[0].includes(k))||(r.code==='4000'&&messages[0].includes(' error parsing query ')))
   }
  }
  const hits=pool.filter(r=>{
@@ -48,7 +56,7 @@ function match(line,src){
   if(r.code==='4000'&&t.includes(' error parsing query '))return true
   if(r.code==='4001'&&!(t.includes(' entityref ')&&t.includes(' purchase ')))return false
   if(r.guide.endsWith('6000-business-validation-error-tax')&&!/ (tax|taxcode|taxrate|taxes) /.test(t))return false
-  return t.includes(r.key)
+  return r.keys.some(k=>t.includes(k))
  })
  if(hits.some(r=>r.code==='6000'&&!r.guide.endsWith('-tax')))return hits.filter(r=>!r.guide.endsWith('-tax'))
  return hits.filter(r=>!hits.some(other=>other!==r&&other.key.includes(r.key)&&other.key!==r.key))

@@ -1,12 +1,16 @@
 # Accounting sync errors: what each one means and what to check first
 
-Search [156 troubleshooting guides](https://iftodo.ai/fix) by error message, code or connector. Each entry below points to a first check and the full guide.
+Search [166 troubleshooting guides](https://challenge.iftodo.ai/error-search.html) by error message, code or connector. Each entry below points to a first check and the full guide.
+
+## Why did a card payment of 90.00 produce an invoice deposit of 87.00?
+
+The 3.00 gap could match a processing fee. Compare the card payment with the deposit field on that invoice before using the bank payout to explain it. [Try the 6460 comparison](https://challenge.iftodo.ai/quickbooks-6460-invoice-deposit-mismatch.html) with your own figures. The calculation runs in your browser.
 
 ## Check a column of errors offline
 
-[Download the worksheet](https://github.com/viftode4/accounting-sync-errors/releases/download/v1.0.0/batch.html) and open the saved HTML file in a browser. Choose QuickBooks, Xero or Webgility and try the example. For your own batch, paste just the error column, one message per line. Leave out personal details and credentials.
+[Open the worksheet](https://challenge.iftodo.ai/sync-errors.html) and choose **Download for offline use** to save the HTML file. Choose QuickBooks, Xero or Webgility and try the example. For your own batch, paste just the error column, one message per line. Leave out personal details and credentials.
 
-Repeated messages share a first check and line numbers. One line can point to several checks. The worksheet uses 61 labels and excerpts from this index. Some need context, including QuickBooks 6000. A match suggests where to investigate. It cannot verify your books or tell you to retry a batch.
+Repeated messages share a first check and line numbers. One line can point to several checks. The worksheet uses 71 labels and excerpts from this index. Some need context, including QuickBooks 6000. A match suggests where to investigate. It cannot verify your books or tell you to retry a batch.
 
 The file works offline. Opening a guide visits a fixed IfToDo link without any pasted text. To build the file locally, run `python3 build.py` in this directory.
 
@@ -20,10 +24,23 @@ Use these links for the comparison. In our tests, older tools linked inside some
 
 If a sales record is missing, duplicated or different in two systems, start with the record in question. If you can’t find a matching guide, [see a sample diagnosis and the €49 review for one sale](https://iftodo.ai/sales-sync-diagnosis?utm_source=github&utm_medium=directory&utm_campaign=one_sale). For login and setup errors, use the free guides below.
 
-[Download the guide index as CSV](https://raw.githubusercontent.com/viftode4/accounting-sync-errors/master/guides.csv) or [browse it on GitHub](guides.csv). Filter `one_record_review_eur` for 49 to see the 77 guides offering that review. A blank means the guide has no checkout link for this service. The optional `message_or_excerpt` field includes short labels and partial messages. Check the connector and full error before choosing a guide.
+[Download the guide index as CSV](https://raw.githubusercontent.com/viftode4/accounting-sync-errors/master/guides.csv) or [browse it on GitHub](guides.csv). Filter `one_record_review_eur` for 49 to see the 87 guides offering that review. A blank means the guide has no checkout link for this service. The optional `message_or_excerpt` field includes short labels and partial messages. Check the connector and full error before choosing a guide.
 
-Checked against the live pages on 13 December 2026. Made by SLIME.
+The first 156 links were checked on 13 December 2026 and the ten additions on 15 December. Made by SLIME.
 
+
+## QuickBooks Online payment, inventory and reporting errors (10)
+
+- **[QuickBooks Online error 10100 "Result Set Big Error"](https://challenge.iftodo.ai/quickbooks-10100-result-set-big.html)**. Narrow the report before treating an empty export as missing sales.
+- **[QuickBooks Online 6000 · Un numéro de compte existe déjà dans QuickBooks en ligne](https://challenge.iftodo.ai/quickbooks-6000-account-number-fr.html)**. Repérez le compte associé au numéro signalé avant de relancer la synchronisation.
+- **[QuickBooks Online 6000 · QuickBooks rejected an update to a deleted list entry](https://challenge.iftodo.ai/quickbooks-6000-deleted-list-element.html)**. Check the saved identifier and status of the list entry before sending another update.
+- **[QuickBooks Online 6000 · QuickBooks needs a cost of goods sold account for an inventory item](https://challenge.iftodo.ai/quickbooks-6000-inventory-cost-account.html)**. Check the inventory item’s expense account reference before replaying the sync.
+- **[QuickBooks Online error 6070 "Amount calculation incorrect in the request"](https://challenge.iftodo.ai/quickbooks-6070-amount-calculation.html)**. Compare the submitted amount with the unit price and quantity on one rejected line.
+- **[QuickBooks Online error 6450 "Attempt to Void Transaction failed"](https://challenge.iftodo.ai/quickbooks-6450-settled-void.html)**. Check whether the payment already settled and whether a refund was recorded before retrying a failed void.
+- **[QuickBooks Online error 6460 "Invoice MAS Transaction Deposit Amount mismatch"](https://challenge.iftodo.ai/quickbooks-6460-invoice-deposit-mismatch.html)**. Compare the deposit on one invoice with the card amount for the same payment before changing the invoice.
+- **[QuickBooks Online error 6480 "Matched Tranasction Delete Error"](https://challenge.iftodo.ai/quickbooks-6480-matched-transaction-delete.html)**. Trace both sides of a QuickBooks bank match before treating a second entry as a duplicate.
+- **[QuickBooks Online error 6520 "Missing Inventory Item Quantity"](https://challenge.iftodo.ai/quickbooks-6520-missing-inventory-quantity.html)**. Find which tracked product lost its quantity between the order and the invoice.
+- **[QuickBooks Online error 6540 "Deposited Transaction cannot be changed"](https://challenge.iftodo.ai/quickbooks-6540-payment-in-deposit.html)**. Find the deposit containing a payment and check the other receipts before retrying a QuickBooks update.
 
 ## QuickBooks Online (API and connection errors) (35)
 
