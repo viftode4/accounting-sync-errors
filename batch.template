@@ -30,6 +30,7 @@ const norm=s=>' '+s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase
 for(const r of rows){
  r.key=norm(r.message_or_excerpt)
  r.keys=[r.key]
+ if(r.guide==='xero-invoice-nodataprocessedexception')r.keys.push(norm('No data has been processed for this endpoint'))
  if(r.guide==='xero-invoice-payment-allocated')r.keys.push(...[
   'The status AUTHORISED cannot be applied to the invoice because it has payments or credit notes allocated to it',
   'Cannot edit document (invoice/bill) as it has a payment or credit note allocated against it',
@@ -100,6 +101,12 @@ function group(){
   const link=add(add(box,'h2',''),'a',r.title)
   link.href=r.url;link.target='_blank';link.rel='noopener noreferrer'
   add(box,'p',r.first_check)
+  if(['quickbooks-10000-system-failure-error','quickbooks-2010-invalid-or-unsupported-property','xero-invoice-nodataprocessedexception'].includes(r.guide)){
+   const check=add(box,'a','Check whether one sale is missing before retrying')
+   check.href='https://challenge.iftodo.ai/error-search.html#'+r.guide
+   check.target='_blank'
+   check.rel='noopener noreferrer'
+  }
  }
 }
 function reset(){output.replaceChildren()}
