@@ -1,6 +1,6 @@
 # Accounting sync errors: what each one means and what to check first
 
-Search [166 troubleshooting guides](https://challenge.iftodo.ai/error-search.html) by error message, code or connector. Each entry below points to a first check and the full guide.
+Search [167 troubleshooting guides](https://challenge.iftodo.ai/error-search.html) by error message, code or connector. Each entry below points to a first check and the full guide.
 
 ## Why did a card payment of 90.00 produce an invoice deposit of 87.00?
 
@@ -10,7 +10,7 @@ The 3.00 gap could match a processing fee. Compare the card payment with the dep
 
 [Open the worksheet](https://challenge.iftodo.ai/sync-errors.html) and choose **Download for offline use** to save the HTML file. Choose QuickBooks, Xero or Webgility and try the example. For your own batch, paste just the error column, one message per line. Leave out personal details and credentials.
 
-Repeated messages share a first check and line numbers. One line can point to several checks. The worksheet uses 71 labels and excerpts from this index. Some need context, including QuickBooks 6000. A match suggests where to investigate. It cannot verify your books or tell you to retry a batch.
+Repeated messages share a first check and line numbers. One line can point to several checks. The worksheet uses 73 labels and excerpts from this index. Some need context, including QuickBooks 6000. A match suggests where to investigate. It cannot verify your books or tell you to retry a batch.
 
 The file works offline. Opening a guide visits a fixed IfToDo link without any pasted text. To build the file locally, run `python3 build.py` in this directory.
 
@@ -24,9 +24,9 @@ Use these links for the comparison. In our tests, older tools linked inside some
 
 If a sales record is missing, duplicated or different in two systems, start with the record in question. If you can’t find a matching guide, [see a sample diagnosis and the €49 review for one sale](https://iftodo.ai/sales-sync-diagnosis?utm_source=github&utm_medium=directory&utm_campaign=one_sale). For login and setup errors, use the free guides below.
 
-[Download the guide index as CSV](https://raw.githubusercontent.com/viftode4/accounting-sync-errors/master/guides.csv) or [browse it on GitHub](guides.csv). Filter `one_record_review_eur` for 49 to see the 87 guides offering that review. A blank means the guide has no checkout link for this service. The optional `message_or_excerpt` field includes short labels and partial messages. Check the connector and full error before choosing a guide.
+[Download the guide index as CSV](https://raw.githubusercontent.com/viftode4/accounting-sync-errors/master/guides.csv) or [browse it on GitHub](guides.csv). Filter `one_record_review_eur` for 49 to see the 88 guides offering that review. A blank means the guide has no checkout link for this service. The optional `message_or_excerpt` field includes short labels and partial messages. Check the connector and full error before choosing a guide.
 
-The first 156 links were checked on 13 December 2026 and the ten additions on 15 December. Made by SLIME.
+The first 156 links were checked on 13 December 2026 and the eleven additions on 15 December. Made by SLIME.
 
 
 ## QuickBooks Online payment, inventory and reporting errors (10)
@@ -109,7 +109,9 @@ The first 156 links were checked on 13 December 2026 and the ten additions on 15
 - **[Webgility “Date or amount does not match with the payment transaction attached with Invoice but the GUID matched”](https://iftodo.ai/fix/webgility-amazon-payment-date-amount-guid-matched)**: Compare the Amazon settlement line with the order and the attached payment in QuickBooks Desktop.
 - **[Webgility “The debit and credit are not balanced”](https://iftodo.ai/fix/webgility-quickbooks-debit-credit-not-balanced)**: Find the uncategorized settlement line before posting a QuickBooks Online journal entry.
 
-## Xero (28)
+## Xero (29)
+
+- **[Xero invoice update blocked by an applied payment or credit note](https://challenge.iftodo.ai/xero-invoice-payment-allocated.html)**. A 120.00 invoice could have a 90.00 receipt and 30.00 in credits. Check both before recording another payment.
 
 - **[Xero invoice error “The line total … does not match the expected line total …”](https://iftodo.ai/fix/xero-invoice-line-total-mismatch)**. Xero calculated a different amount for one invoice line. Compare the quantity, unit price, discount and rounding before changing the total.
 - **[Xero "Due Date cannot be empty"](https://iftodo.ai/fix/xero-invoice-missing-due-date)**. Find where the payment terms for a rejected Xero invoice stopped turning into a due date.

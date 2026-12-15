@@ -4,6 +4,7 @@ from pathlib import Path
 with open('guides.csv',encoding='utf8') as f:
  rows=[r for r in csv.DictReader(f) if r['message_or_excerpt']]
 standalone = {
+    'xero-invoice-payment-allocated',
     'quickbooks-10100-result-set-big',
     'quickbooks-6000-account-number-fr',
     'quickbooks-6000-deleted-list-element',

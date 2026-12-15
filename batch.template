@@ -30,6 +30,11 @@ const norm=s=>' '+s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase
 for(const r of rows){
  r.key=norm(r.message_or_excerpt)
  r.keys=[r.key]
+ if(r.guide==='xero-invoice-payment-allocated')r.keys.push(...[
+  'The status AUTHORISED cannot be applied to the invoice because it has payments or credit notes allocated to it',
+  'Cannot edit document (invoice/bill) as it has a payment or credit note allocated against it',
+  'This invoice has payments/credit notes allocated to it or is in PAID status and cannot be modified'
+ ].map(norm))
  if(['6070','6520','10100'].includes(r.guide.split('-')[1])){
   const label=r.title.match(/"([^"]+)"/)?.[1]
   if(label)r.keys.push(norm(label))
