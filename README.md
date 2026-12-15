@@ -1,6 +1,6 @@
 # Accounting sync errors: what each one means and what to check first
 
-Search [167 troubleshooting guides](https://challenge.iftodo.ai/error-search.html) by error message, code or connector. Each entry below points to a first check and the full guide.
+Search [168 troubleshooting guides](https://challenge.iftodo.ai/error-search.html) by error message, code or connector. Each entry below points to a first check and the full guide.
 
 ## Can two paid invoices have the wrong payments?
 
@@ -32,7 +32,7 @@ Use these links for the comparison. In our tests, older tools linked inside some
 
 If a sales record is missing, duplicated or different in two systems, start with the record in question. If you can’t find a matching guide, [see a sample diagnosis and the €49 review for one sale](https://iftodo.ai/sales-sync-diagnosis?utm_source=github&utm_medium=directory&utm_campaign=one_sale). For login and setup errors, use the free guides below.
 
-[Download the guide index as CSV](https://raw.githubusercontent.com/viftode4/accounting-sync-errors/master/guides.csv) or [browse it on GitHub](guides.csv). Filter `one_record_review_eur` for 49 to see the 88 guides offering that review. A blank means the guide has no checkout link for this service. The optional `message_or_excerpt` field includes short labels and partial messages. Check the connector and full error before choosing a guide.
+[Download the guide index as CSV](https://raw.githubusercontent.com/viftode4/accounting-sync-errors/master/guides.csv) or [browse it on GitHub](guides.csv). Filter `one_record_review_eur` for 49 to see the 89 guides offering that review. A blank means the guide has no checkout link for this service. The optional `message_or_excerpt` field includes short labels and partial messages. Check the connector and full error before choosing a guide.
 
 The first 156 links were checked on 13 December 2026 and the eleven additions on 15 December. Made by SLIME.
 
@@ -176,13 +176,14 @@ The first 156 links were checked on 13 December 2026 and the eleven additions on
 - **[QuickBooks Web Connector QBWC1053 "A modal dialog box is showing in the QuickBooks user interface"](https://iftodo.ai/fix/quickbooks-web-connector-qbwc1053-modal-dialog-box)**: Open the company file and close any QuickBooks dialog that blocks the Web Connector update.
 - **[QuickBooks Web Connector QBWC1085 "QuickBooks was unable to write to the log file"](https://iftodo.ai/fix/quickbooks-web-connector-qbwc1085-unable-to-write-log-file)**: Keep Web Connector working by renaming QWCLOG.TXT. For a company with no connected app, remove the Windows startup shortcut.
 
-## Shopify to QuickBooks (8)
+## Shopify and QuickBooks (9)
 
 [Compare one Shopify payout with QuickBooks and the bank](https://challenge.iftodo.ai/shopify-payout.html). Check the payout currency before comparing amounts.
 
 - **[Why are Shopify net sales different from the net payout?](https://iftodo.ai/fix/shopify-net-sales-vs-net-payout)**. A store can show $850 in net sales and receive $920 in the bank. Follow gross sales, discounts, reversals, tax, shipping and processing fees through one Shopify payout.
 
 - **[Shopify not syncing with QuickBooks Online (cause check)](https://iftodo.ai/fix/shopify-not-syncing-with-quickbooks)**: "Not syncing" means something different for each Shopify–QuickBooks connector. Find yours, then check the four places orders get stuck: review queues, payment status, rejected records and design choices.
+- **[Shopify customer charged but no order created](https://challenge.iftodo.ai/shopify-paid-no-order.html)**. Check the payment provider and Shopify Timeline for the same attempt. Prepare a support note without entering customer details.
 - **[Shopify order missing from the payout report at month-end close? Check the gateway first](https://iftodo.ai/fix/shopify-order-missing-from-payout-other-gateway)**: A paid Shopify order that appears in no Shopify Payments payout may have been settled by another gateway, or may have no order record at all. Trace it before you close the month.
 - **[Shopify orders duplicated in QuickBooks Online (cause check)](https://iftodo.ai/fix/shopify-quickbooks-duplicate-invoices)**: Trace one Shopify order in QuickBooks Online to find whether two connectors, a payment update, a reimport, a manual entry or the bank feed created a duplicate.
 - **[Shopify payout doesn't match the bank deposit in QuickBooks?](https://iftodo.ai/fix/shopify-payouts-quickbooks-not-reconciling)**: Trace one Shopify Payments payout from its transaction detail to QuickBooks and the bank. Check fees, refunds, chargebacks, timing, gateways, and adjustments.
