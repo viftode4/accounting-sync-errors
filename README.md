@@ -10,9 +10,15 @@ Repeated messages share a first check and line numbers. One line can point to se
 
 The file works offline. Opening a guide visits a fixed IfToDo link without any pasted text. To build the file locally, run `python3 build.py` in this directory.
 
+## Does a payout match the bank?
+
+Use the [Shopify payout comparison](https://challenge.iftodo.ai/shopify-payout.html) or the [Stripe payout comparison](https://challenge.iftodo.ai/stripe-payout.html) for one payout. Compare the transaction export, the QuickBooks deposit lines and the bank credit. Both tools run in your browser.
+
+Use these links for the comparison. In our tests, older tools linked inside some guides reported matches when the currency labels disagreed. Even when totals agree, check which accounts received the entries.
+
 ## Find a guide
 
-If a sales record is missing, duplicated or different in two systems, start with the record in question. If you can’t find a matching guide, [see a sample diagnosis and the €49 review for one sale](https://iftodo.ai/sales-sync-diagnosis). For login and setup errors, use the free guides below.
+If a sales record is missing, duplicated or different in two systems, start with the record in question. If you can’t find a matching guide, [see a sample diagnosis and the €49 review for one sale](https://iftodo.ai/sales-sync-diagnosis?utm_source=github&utm_medium=directory&utm_campaign=one_sale). For login and setup errors, use the free guides below.
 
 [Download the guide index as CSV](https://raw.githubusercontent.com/viftode4/accounting-sync-errors/master/guides.csv) or [browse it on GitHub](guides.csv). Filter `one_record_review_eur` for 49 to see the 77 guides offering that review. A blank means the guide has no checkout link for this service. The optional `message_or_excerpt` field includes short labels and partial messages. Check the connector and full error before choosing a guide.
 
@@ -145,6 +151,8 @@ Checked against the live pages on 13 December 2026. Made by SLIME.
 
 ## Shopify to QuickBooks (8)
 
+[Compare one Shopify payout with QuickBooks and the bank](https://challenge.iftodo.ai/shopify-payout.html). Check the payout currency before comparing amounts.
+
 - **[Why are Shopify net sales different from the net payout?](https://iftodo.ai/fix/shopify-net-sales-vs-net-payout)**. A store can show $850 in net sales and receive $920 in the bank. Follow gross sales, discounts, reversals, tax, shipping and processing fees through one Shopify payout.
 
 - **[Shopify not syncing with QuickBooks Online (cause check)](https://iftodo.ai/fix/shopify-not-syncing-with-quickbooks)**: "Not syncing" means something different for each Shopify–QuickBooks connector. Find yours, then check the four places orders get stuck: review queues, payment status, rejected records and design choices.
@@ -156,6 +164,8 @@ Checked against the live pages on 13 December 2026. Made by SLIME.
 - **[Shopify to QuickBooks in Synder "Entity cannot be synchronized without Product or Service"](https://iftodo.ai/fix/shopify-synder-entity-cannot-be-synchronized-without-product-or-service)**: Check the product name, SKU and item mapping when Synder cannot post a Shopify transaction to QuickBooks Online.
 
 ## Stripe (7)
+
+[Compare one Stripe payout with QuickBooks and the bank](https://challenge.iftodo.ai/stripe-payout.html). Check the payout currency before comparing amounts.
 
 - **[Stripe "invalid email address" when paying a Xero invoice](https://iftodo.ai/fix/stripe-xero-invalid-email-address)**: Compare the emailed invoice recipient with the email field on the Xero contact when Stripe rejects the payment with invalid email address.
 - **[Stripe payments in Synder “Invoice number is not matching”](https://iftodo.ai/fix/stripe-synder-invoice-number-is-not-matching)**: Compare a Stripe invoice number with the document number on the invoice the payment should settle in QuickBooks Online.
