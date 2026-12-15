@@ -57,6 +57,13 @@ function match(line,src){
   }
  }
  const hits=pool.filter(r=>{
+  if(r.guide==='xero-invoice-payment-allocated'&&(
+   / (date cannot be changed on an invoice that has|status (?:[a-z]+ )?cannot be applied to the invoice because it has) payments or credit notes allocated to it /.test(t)||
+   t.includes(' cannot update contact on a paid or partially paid invoice that has credit allocations assigned ')
+  ))return true
+  if(r.guide==='xero-payment-exceeds-amount-outstanding'&&t.includes(' payment amount exceeds the amount outstanding on the document '))return true
+  if(r.guide==='xero-taxtype-code-does-not-exist-or-cannot-be-used'&&/ taxtype code (?:[a-z0-9]{1,40} )?(cannot be used with account code |does not exist or cannot be used for this type of transaction )/.test(t))return true
+  if(r.guide==='xero-account-code-is-not-a-valid-code-for-this-document'&&/ account code (?:[a-z0-9]+ ){1,5}is not a valid code for this document /.test(t))return true
   if(r.code==='5020'&&!t.includes(' account to read '))return false
   if(r.code==='4000'&&t.includes(' error parsing query '))return true
   if(r.code==='4001'&&!(t.includes(' entityref ')&&t.includes(' purchase ')))return false

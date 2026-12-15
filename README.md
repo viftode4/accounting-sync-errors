@@ -10,7 +10,7 @@ The 3.00 gap could match a processing fee. Compare the card payment with the dep
 
 [Open the worksheet](https://challenge.iftodo.ai/sync-errors.html) and choose **Download for offline use** to save the HTML file. Choose QuickBooks, Xero or Webgility and try the example. For your own batch, paste just the error column, one message per line. Leave out personal details and credentials.
 
-Repeated messages share a first check and line numbers. One line can point to several checks. The worksheet uses 73 labels and excerpts from this index. Some need context, including QuickBooks 6000. A match suggests where to investigate. It cannot verify your books or tell you to retry a batch.
+Repeated messages share a first check and line numbers. One line can point to several checks. The worksheet uses 74 labels and excerpts from this index. Some need context, including QuickBooks 6000. A match suggests where to investigate. It cannot verify your books or tell you to retry a batch.
 
 The file works offline. Opening a guide visits a fixed IfToDo link without any pasted text. To build the file locally, run `python3 build.py` in this directory.
 
